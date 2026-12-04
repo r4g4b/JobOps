@@ -41,7 +41,7 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-gray-900 antialiased">
+    <div className="flex min-h-screen flex-col bg-white text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100">
       <header className="border-b border-gray-200">
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link to="/" className="flex shrink-0 items-center">
@@ -54,7 +54,7 @@ export default function Login() {
           <div className="flex items-center gap-3 text-sm sm:gap-4">
             <Link
               to="/login"
-              className="font-medium text-[#1E5BB3] underline underline-offset-4"
+              className="font-medium text-[#1E5BB3] underline underline-offset-4 dark:text-blue-400"
             >
               Log in
             </Link>
@@ -73,17 +73,17 @@ export default function Login() {
           <h1 className="text-2xl font-bold leading-tight sm:text-3xl md:text-4xl">
             Welcome back
           </h1>
-          <ul className="mt-4 space-y-2 text-sm text-gray-700 sm:mt-6">
+          <ul className="mt-4 space-y-2 text-sm text-gray-700 dark:text-gray-300 sm:mt-6">
             <li>
-              <span className="mr-2 text-[#1E5BB3]">-</span>One place for every
+              <span className="mr-2 text-[#1E5BB3] dark:text-blue-400">-</span>One place for every
               opportunity
             </li>
             <li>
-              <span className="mr-2 text-[#1E5BB3]">-</span>A clearer view of
+              <span className="mr-2 text-[#1E5BB3] dark:text-blue-400">-</span>A clearer view of
               your progress
             </li>
             <li>
-              <span className="mr-2 text-[#1E5BB3]">-</span>Your job search
+              <span className="mr-2 text-[#1E5BB3] dark:text-blue-400">-</span>Your job search
               stays yours
             </li>
           </ul>
@@ -95,7 +95,7 @@ export default function Login() {
               href="#"
               title="Log in with Google"
               aria-label="Log in with Google"
-              className="rounded-md border border-gray-300 p-2 duration-200 hover:bg-gray-100"
+              className="rounded-md border border-gray-300 p-2 duration-200 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
             >
               <img
                 src="/assets/google.svg"
@@ -107,19 +107,19 @@ export default function Login() {
               href="#"
               title="Log in with GitHub"
               aria-label="Log in with GitHub"
-              className="rounded-md border border-gray-300 p-2 duration-200 hover:bg-gray-100"
+              className="rounded-md border border-gray-300 p-2 duration-200 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
             >
               <img
                 src="/assets/github_light.svg"
                 alt="GitHub"
-                className="block h-5"
+                className="block h-5 dark:invert"
               />
             </a>
             <a
               href="#"
               title="Log in with LinkedIn"
               aria-label="Log in with LinkedIn"
-              className="rounded-md border border-gray-300 p-2 duration-200 hover:bg-gray-100"
+              className="rounded-md border border-gray-300 p-2 duration-200 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
             >
               <img
                 src="/assets/linkedin.svg"
@@ -129,10 +129,10 @@ export default function Login() {
             </a>
           </div>
 
-          <div className="flex items-center gap-3 py-5 text-base text-gray-500 sm:py-6">
-            <hr className="flex-1 border-t border-gray-300" />
+          <div className="flex items-center gap-3 py-5 text-base text-gray-500 dark:text-gray-400 sm:py-6">
+            <hr className="flex-1 border-t border-gray-300 dark:border-gray-700" />
             <span>Or</span>
-            <hr className="flex-1 border-t border-gray-300" />
+            <hr className="flex-1 border-t border-gray-300 dark:border-gray-700" />
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -147,10 +147,10 @@ export default function Login() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2.5 text-base duration-200 sm:text-sm"
+                className="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 duration-200 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
               />
               {emailError && (
-                <p className="mt-1 text-sm text-red-700">{emailError}</p>
+                <p className="mt-1 text-sm text-red-700 dark:text-red-400">{emailError}</p>
               )}
             </div>
 
@@ -165,10 +165,10 @@ export default function Login() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2.5 text-base duration-200 sm:text-sm"
+                className="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 duration-200 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
               />
               {passwordError && (
-                <p className="mt-1 text-sm text-red-700">{passwordError}</p>
+                <p className="mt-1 text-sm text-red-700 dark:text-red-400">{passwordError}</p>
               )}
             </div>
 
@@ -177,11 +177,14 @@ export default function Login() {
                 <input
                   type="checkbox"
                   name="remember"
-                  className="h-4 w-4 rounded border-gray-300 accent-[#1E5BB3]"
+                  className="h-4 w-4 rounded border-gray-300 accent-[#1E5BB3] dark:border-gray-600"
                 />
                 Remember me
               </label>
-              <a href="#" className="text-[#1E5BB3] hover:underline">
+              <a
+                href="#"
+                className="text-[#1E5BB3] hover:underline dark:text-blue-400"
+              >
                 Forgot password?
               </a>
             </div>
@@ -194,11 +197,11 @@ export default function Login() {
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-gray-700">
+          <p className="mt-5 text-center text-sm text-gray-700 dark:text-gray-300">
             New to JobOps?{" "}
             <Link
               to="/register"
-              className="font-medium text-[#1E5BB3] hover:underline"
+              className="font-medium text-[#1E5BB3] hover:underline dark:text-blue-400"
             >
               Create an account
             </Link>

@@ -21,8 +21,8 @@ const partners = [
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="flex items-center justify-between gap-3 border-b-2 border-gray-300 px-4 py-2 sm:px-6">
+    <div className="flex min-h-screen flex-col bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+      <header className="flex items-center justify-between gap-3 border-b-2 border-gray-300 px-4 py-2 dark:border-gray-800 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center">
           <img
             src="/assets/jobops-logo.svg"
@@ -34,7 +34,7 @@ export default function Home() {
         <nav className="flex items-center gap-1 sm:gap-4">
           <Link
             to="/login"
-            className="rounded-md px-2 py-2 text-sm text-[#1E5BB3] transition-colors duration-200 hover:bg-gray-100"
+            className="rounded-md px-2 py-2 text-sm text-[#1E5BB3] transition-colors duration-200 hover:bg-gray-100 dark:text-blue-400 dark:hover:bg-gray-800"
           >
             Login
           </Link>
@@ -53,7 +53,7 @@ export default function Home() {
             <h1 className="text-3xl font-medium sm:text-4xl">
               What Is JobOps?!
             </h1>
-            <p className="mt-4 text-sm text-gray-500">
+            <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
               Job searching is a lot of information to keep track of where you
               applied, who you talked to, what’s next. JobOps brings it all
               together in one easy place, so you can save each job, see how it’s
@@ -70,7 +70,7 @@ export default function Home() {
               </Link>
               <Link
                 to="/login"
-                className="text-center text-sm text-[#1E5BB3] sm:text-left"
+                className="text-center text-sm text-[#1E5BB3] dark:text-blue-400 sm:text-left"
               >
                 Log in
               </Link>
@@ -84,26 +84,26 @@ export default function Home() {
             {partners.map((p) => (
               <div
                 key={p.name}
-                className="rounded-lg border border-gray-200 p-4 sm:p-5"
+                className="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:p-5"
               >
                 <img
                   src={p.logo}
                   alt={`${p.name} logo`}
                   className="h-10 w-auto"
                 />
-                <p className="mt-3 text-sm text-gray-500">{p.text}</p>
+                <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">{p.text}</p>
               </div>
             ))}
           </div>
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-          <div className="flex flex-col gap-4 rounded-lg bg-gray-50 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-4 rounded-lg bg-gray-50 p-6 dark:bg-gray-900 sm:p-8 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-xl font-medium">
                 Take the first step to your career.
               </h2>
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
                 Start with one application. Build clarity from there.
               </p>
             </div>

@@ -43,7 +43,7 @@ export default function ApplicationForm() {
       <h1 className="text-2xl font-bold sm:text-3xl">
         {id ? "Edit application" : "Add application"}
       </h1>
-      <p className="mt-1 text-gray-600">
+      <p className="mt-1 text-gray-600 dark:text-gray-400">
         Keep the details up to date as your application moves forward.
       </p>
 
@@ -53,7 +53,7 @@ export default function ApplicationForm() {
           noValidate
           className="space-y-6 lg:col-span-2"
         >
-          <section className="rounded-xl border border-gray-200 p-4 sm:p-5">
+          <section className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:p-5">
             <h2 className="text-lg font-semibold">Role and company</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
@@ -65,10 +65,10 @@ export default function ApplicationForm() {
                   type="text"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm"
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
                 />
                 {errors.company && (
-                  <p className="mt-1 text-sm text-red-700">{errors.company}</p>
+                  <p className="mt-1 text-sm text-red-700 dark:text-red-400">{errors.company}</p>
                 )}
               </div>
               <div>
@@ -80,10 +80,10 @@ export default function ApplicationForm() {
                   type="text"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm"
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
                 />
                 {errors.role && (
-                  <p className="mt-1 text-sm text-red-700">{errors.role}</p>
+                  <p className="mt-1 text-sm text-red-700 dark:text-red-400">{errors.role}</p>
                 )}
               </div>
               <div className="sm:col-span-2">
@@ -95,10 +95,10 @@ export default function ApplicationForm() {
                   type="text"
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm"
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
                 />
                 {errors.url && (
-                  <p className="mt-1 text-sm text-red-700">{errors.url}</p>
+                  <p className="mt-1 text-sm text-red-700 dark:text-red-400">{errors.url}</p>
                 )}
               </div>
               <div>
@@ -110,7 +110,7 @@ export default function ApplicationForm() {
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm"
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
                 />
               </div>
               <div>
@@ -124,7 +124,7 @@ export default function ApplicationForm() {
                   id="arrangement"
                   value={arrangement}
                   onChange={(e) => setArrangement(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm"
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
                 >
                   <option>On site</option>
                   <option>Hybrid</option>
@@ -134,7 +134,7 @@ export default function ApplicationForm() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-gray-200 p-4 sm:p-5">
+          <section className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:p-5">
             <h2 className="text-lg font-semibold">Application progress</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
@@ -145,7 +145,7 @@ export default function ApplicationForm() {
                   id="status"
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm"
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
                 >
                   <option>Saved</option>
                   <option>Applied</option>
@@ -163,10 +163,10 @@ export default function ApplicationForm() {
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm"
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
                 />
                 {errors.date && (
-                  <p className="mt-1 text-sm text-red-700">{errors.date}</p>
+                  <p className="mt-1 text-sm text-red-700 dark:text-red-400">{errors.date}</p>
                 )}
               </div>
               <div>
@@ -178,7 +178,7 @@ export default function ApplicationForm() {
                   type="text"
                   value={salary}
                   onChange={(e) => setSalary(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm"
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
                 />
               </div>
               <div>
@@ -189,7 +189,7 @@ export default function ApplicationForm() {
                   id="source"
                   value={source}
                   onChange={(e) => setSource(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm"
+                  className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
                 >
                   <option>Company careers site</option>
                   <option>LinkedIn</option>
@@ -199,7 +199,7 @@ export default function ApplicationForm() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-gray-200 p-4 sm:p-5">
+          <section className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:p-5">
             <h2 className="text-lg font-semibold">Notes and documents</h2>
             <label htmlFor="notes" className="mt-4 block text-sm font-medium">
               Notes
@@ -209,7 +209,7 @@ export default function ApplicationForm() {
               rows="4"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 sm:text-sm"
               placeholder="Prepare onboarding redesign and component library case studies for the portfolio review."
             ></textarea>
             <label
@@ -225,9 +225,9 @@ export default function ApplicationForm() {
               multiple
               accept=".pdf,.doc,.docx"
               aria-describedby="documents-hint"
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-700 file:mr-4 file:rounded-md file:border-0 file:bg-[#1E5BB3] file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-[#174a92] focus:border-[#1E5BB3] focus:outline-none focus:ring-2 focus:ring-[#1E5BB3]/40"
+              className="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 file:mr-4 file:rounded-md file:border-0 file:bg-[#1E5BB3] file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-[#174a92] focus:border-[#1E5BB3] focus:outline-none focus:ring-2 focus:ring-[#1E5BB3]/40 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
             />
-            <p id="documents-hint" className="mt-1 text-xs text-gray-600">
+            <p id="documents-hint" className="mt-1 text-xs text-gray-600 dark:text-gray-400">
               Attach your resume, cover letter, or job description (PDF or
               Word).
             </p>
@@ -242,7 +242,7 @@ export default function ApplicationForm() {
             </button>
             <Link
               to={id ? `/applications/${id}` : "/applications"}
-              className="rounded-lg border border-gray-300 px-6 py-3 text-center text-[#1E5BB3] hover:bg-gray-100"
+              className="rounded-lg border border-gray-300 px-6 py-3 text-center text-[#1E5BB3] hover:bg-gray-100 dark:border-gray-700 dark:text-blue-400 dark:hover:bg-gray-800"
             >
               Cancel
             </Link>
