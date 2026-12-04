@@ -81,6 +81,10 @@ export default function Register() {
 
   useEffect(() => {
     document.title = "Create Your JobOps Account";
+
+    return () => {
+      document.title = "JobOps";
+    };
   }, []);
 
   function handleChange(event) {

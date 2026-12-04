@@ -119,6 +119,10 @@ export default function Profile() {
 
   useEffect(() => {
     document.title = "JobOps Profile";
+
+    return () => {
+      document.title = "JobOps";
+    };
   }, []);
 
   const initials = profile.fullName

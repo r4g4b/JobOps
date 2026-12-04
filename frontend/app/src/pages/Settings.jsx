@@ -87,6 +87,10 @@ export default function Settings() {
 
   useEffect(() => {
     document.title = "JobOps Settings";
+
+    return () => {
+      document.title = "JobOps";
+    };
   }, []);
 
   function handleChange(event) {
