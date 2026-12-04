@@ -1,3 +1,299 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+const STORAGE_KEY = "jobops_settings";
+
+const DEFAULT_SETTINGS = {
+  interview_reminders: true,
+  followup_reminders: true,
+  weekly_summary: false,
+  status_updates: true,
+  language: "english",
+  mode: "system",
+};
+
+const notifications = [
+  {
+    name: "interview_reminders",
+    title: "Interview reminders",
+    description: "A reminder 24 hours before each interview.",
+  },
+  {
+    name: "followup_reminders",
+    title: "Follow-up reminders",
+    description: "A nudge when it's time to check in.",
+  },
+  {
+    name: "weekly_summary",
+    title: "Weekly summary",
+    description: "Your application activity, every Monday.",
+  },
+  {
+    name: "status_updates",
+    title: "Application status changes",
+    description:
+      "Receive an email when the status of any application changes.",
+  },
+];
+
+const languages = [
+  { value: "english", label: "English" },
+  { value: "arabic", label: "Arabic" },
+];
+
+const modes = [
+  { value: "system", label: "System" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
+
+function loadSettings() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+
+    if (stored) {
+      return { ...DEFAULT_SETTINGS, ...JSON.parse(stored) };
+    }
+  } catch {
+    // Ignore invalid stored settings.
+  }
+
+  return DEFAULT_SETTINGS;
+}
+
+function loadEmail() {
+  try {
+    const storedUser = localStorage.getItem("jobops_user");
+
+    if (storedUser) {
+      const user = JSON.parse(storedUser);
+
+      if (user.email) {
+        return user.email;
+      }
+    }
+  } catch {
+    // Ignore invalid stored user data.
+  }
+
+  return "s-ahmed.ragab@zewailcity.edu.eg";
+}
+
 export default function Settings() {
-  return <h1 className="p-6 text-2xl font-bold">Settings</h1>;
+  const [settings, setSettings] = useState(loadSettings);
+  const [email] = useState(loadEmail);
+  const [saved, setSaved] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    document.title = "JobOps Settings";
+
+    return () => {
+      document.title = "JobOps";
+    };
+  }, []);
+
+  function handleChange(event) {
+    const { name, type, checked, value } = event.target;
+
+    setSettings((current) => ({
+      ...current,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+    setSaved(false);
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    setSaved(true);
+  }
+
+  function handleCancel() {
+    setSettings(loadSettings());
+    setSaved(false);
+  }
+
+  function handleLogout() {
+    localStorage.removeItem("jobops_user");
+    navigate("/login");
+  }
+
+  return (
+    <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+      <h1 className="text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
+        Settings and Privacy
+      </h1>
+
+      <div className="mt-8 grid items-start gap-6 lg:mt-10 lg:grid-cols-4 lg:gap-8">
+        <aside className="lg:col-span-1">
+          <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
+            <h2 className="text-xl font-medium text-gray-900">
+              Account Security
+            </h2>
+
+            <div className="mt-4 space-y-4 text-sm">
+              <div>
+                <p className="text-gray-500">Email</p>
+                <p className="mt-1 break-words text-gray-900">{email}</p>
+                <a
+                  href="#"
+                  className="mt-1 inline-block font-medium text-[#1E5BB3] hover:underline"
+                >
+                  Change email
+                </a>
+              </div>
+              <div>
+                <p className="text-gray-500">Password</p>
+                <p className="mt-1 text-gray-900">Updated Oct 1, 2026</p>
+                <a
+                  href="#"
+                  className="mt-1 inline-block font-medium text-[#1E5BB3] hover:underline"
+                >
+                  Change password
+                </a>
+              </div>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-block rounded-lg border border-gray-200 px-4 py-2 font-medium text-[#1E5BB3] duration-200 hover:bg-gray-100"
+              >
+                Log out
+              </button>
+            </div>
+
+            <div className="mt-6">
+              <h2 className="text-xl font-medium text-gray-900">Your data</h2>
+              <a
+                href="#"
+                className="mt-4 block w-fit font-medium text-[#1E5BB3] hover:underline"
+              >
+                Export applications
+              </a>
+              <a
+                href="#"
+                className="mt-3 block w-fit font-medium text-red-600 hover:underline"
+              >
+                Delete my account
+              </a>
+            </div>
+          </section>
+        </aside>
+
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-6 lg:col-span-3 lg:space-y-8"
+        >
+          <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
+            <h2 className="text-xl font-medium text-gray-900 sm:text-2xl">
+              Notifications
+            </h2>
+            <p className="mt-2 text-gray-500">
+              Choose which emails you receive from JobOps.
+            </p>
+
+            <div className="mt-6 space-y-5">
+              {notifications.map((notification) => (
+                <label
+                  key={notification.name}
+                  className="flex items-start gap-3"
+                >
+                  <input
+                    type="checkbox"
+                    name={notification.name}
+                    checked={settings[notification.name]}
+                    onChange={handleChange}
+                    className="mt-1 h-4 w-4 rounded border-gray-300 accent-[#1E5BB3]"
+                  />
+                  <span>
+                    <span className="block font-semibold text-gray-900">
+                      {notification.title}
+                    </span>
+                    <span className="block text-sm text-gray-500">
+                      {notification.description}
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+
+            <div className="mt-8">
+              <h2 className="text-xl font-medium text-gray-900 sm:text-2xl">
+                Preferences
+              </h2>
+
+              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <fieldset>
+                  <legend className="mb-2 block font-semibold text-gray-900">
+                    Language
+                  </legend>
+                  <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+                    {languages.map((language) => (
+                      <label
+                        key={language.value}
+                        className="flex items-center gap-2"
+                      >
+                        <input
+                          type="radio"
+                          name="language"
+                          value={language.value}
+                          checked={settings.language === language.value}
+                          onChange={handleChange}
+                          className="h-4 w-4 border-gray-300 accent-[#1E5BB3]"
+                        />
+                        {language.label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend className="mb-2 block font-semibold text-gray-900">
+                    Mode
+                  </legend>
+                  <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+                    {modes.map((mode) => (
+                      <label key={mode.value} className="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          name="mode"
+                          value={mode.value}
+                          checked={settings.mode === mode.value}
+                          onChange={handleChange}
+                          className="h-4 w-4 border-gray-300 accent-[#1E5BB3]"
+                        />
+                        {mode.label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          </section>
+
+          {saved && (
+            <p role="status" className="text-sm font-medium text-green-700">
+              Settings saved.
+            </p>
+          )}
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-[#1E5BB3] px-6 py-3.5 font-medium text-white duration-200 hover:bg-[#174a92] focus:outline-none focus:ring-2 focus:ring-[#1E5BB3]/40 sm:w-auto"
+            >
+              Save changes
+            </button>
+            <button
+              type="button"
+              onClick={handleCancel}
+              className="w-full rounded-lg border border-gray-200 bg-white px-6 py-3.5 font-medium text-[#1E5BB3] duration-200 hover:bg-gray-100 sm:w-auto"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  );
 }
