@@ -77,13 +77,13 @@ function validate(profile) {
 }
 
 function Field({ id, label, error, wide = false, textarea = false, ...inputProps }) {
-  const inputClasses = `block w-full rounded-md border px-4 py-3 duration-200 focus:border-[#1E5BB3] focus:outline-none focus:ring-2 focus:ring-[#1E5BB3]/30 ${
-    error ? "border-red-500" : "border-gray-300"
+  const inputClasses = `block w-full rounded-md border bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 duration-200 focus:border-[#1E5BB3] focus:outline-none focus:ring-2 focus:ring-[#1E5BB3]/30 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 ${
+    error ? "border-red-500" : "border-gray-300 dark:border-gray-700"
   }`;
 
   return (
     <div className={wide ? "md:col-span-2" : ""}>
-      <label htmlFor={id} className="mb-2 block font-semibold text-gray-900">
+      <label htmlFor={id} className="mb-2 block font-semibold text-gray-900 dark:text-gray-100">
         {label}
       </label>
       {textarea ? (
@@ -104,7 +104,7 @@ function Field({ id, label, error, wide = false, textarea = false, ...inputProps
         />
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm text-red-600">
+        <p id={`${id}-error`} className="mt-1 text-sm text-red-600 dark:text-red-400">
           {error}
         </p>
       )}
@@ -166,31 +166,31 @@ export default function Profile() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6 md:py-10">
-      <h1 className="text-3xl font-medium tracking-tight text-gray-900 md:text-4xl">
+      <h1 className="text-3xl font-medium tracking-tight text-gray-900 dark:text-gray-100 md:text-4xl">
         Career profile
       </h1>
 
       <div className="mt-8 grid grid-cols-1 items-start gap-6 md:mt-10 md:grid-cols-4 md:gap-8">
         <aside className="space-y-6 md:col-span-1">
-          <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-200 text-xl font-medium text-gray-600">
+          <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 md:p-6">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-800 text-xl font-medium text-gray-600 dark:text-gray-300">
               {initials || "AR"}
             </div>
-            <h2 className="mt-5 text-xl font-semibold text-gray-900">
+            <h2 className="mt-5 text-xl font-semibold text-gray-900 dark:text-gray-100">
               {profile.fullName || "Your name"}
             </h2>
-            <p className="mt-2 text-gray-500">
+            <p className="mt-2 text-gray-500 dark:text-gray-400">
               {profile.currentRole || "Add your current role"}
             </p>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
               {profile.location || "Add your location"}
             </p>
-            <p className="mt-4 text-sm text-gray-500">
+            <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
               Member since <span className="font-bold">October 2026</span>
             </p>
 
             <div className="mt-6">
-              <h2 className="text-xl font-medium text-gray-900">
+              <h2 className="text-xl font-medium text-gray-900 dark:text-gray-100">
                 Profile Visibility
               </h2>
               <label className="mt-4 flex items-start gap-3">
@@ -199,13 +199,13 @@ export default function Profile() {
                   name="publicProfile"
                   checked={profile.publicProfile}
                   onChange={handleChange}
-                  className="mt-1 h-4 w-4 rounded border-gray-300 accent-[#1E5BB3]"
+                  className="mt-1 h-4 w-4 rounded border-gray-300 dark:border-gray-600 accent-[#1E5BB3]"
                 />
                 <span>
-                  <span className="block font-medium text-gray-900">
+                  <span className="block font-medium text-gray-900 dark:text-gray-100">
                     Make my profile public
                   </span>
-                  <span className="block text-sm text-gray-500">
+                  <span className="block text-sm text-gray-500 dark:text-gray-400">
                     Employers can view your profile and contact you.
                   </span>
                 </span>
@@ -215,8 +215,8 @@ export default function Profile() {
         </aside>
 
         <form onSubmit={handleSubmit} noValidate className="md:col-span-3">
-          <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
-            <h2 className="text-2xl font-medium text-gray-900">
+          <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 md:p-6">
+            <h2 className="text-2xl font-medium text-gray-900 dark:text-gray-100">
               Personal information
             </h2>
 
@@ -289,7 +289,7 @@ export default function Profile() {
             </div>
 
             <div className="mt-8">
-              <h2 className="text-2xl font-medium text-gray-900">
+              <h2 className="text-2xl font-medium text-gray-900 dark:text-gray-100">
                 Career preferences
               </h2>
 
@@ -304,7 +304,7 @@ export default function Profile() {
                 />
 
                 <fieldset>
-                  <legend className="mb-2 block font-semibold text-gray-900">
+                  <legend className="mb-2 block font-semibold text-gray-900 dark:text-gray-100">
                     Preferred work arrangement
                   </legend>
                   <div className="flex flex-col gap-2">
@@ -319,7 +319,7 @@ export default function Profile() {
                           value={arrangement.value}
                           checked={profile.arrangement === arrangement.value}
                           onChange={handleChange}
-                          className="h-4 w-4 border-gray-300 accent-[#1E5BB3]"
+                          className="h-4 w-4 border-gray-300 dark:border-gray-600 accent-[#1E5BB3]"
                         />
                         {arrangement.label}
                       </label>
@@ -330,8 +330,8 @@ export default function Profile() {
             </div>
           </section>
 
-          <section className="mt-8 rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
-            <h2 className="text-2xl font-medium text-gray-900">
+          <section className="mt-8 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 md:p-6">
+            <h2 className="text-2xl font-medium text-gray-900 dark:text-gray-100">
               Work experience
             </h2>
 
@@ -390,8 +390,8 @@ export default function Profile() {
             </div>
           </section>
 
-          <section className="mt-8 rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
-            <h2 className="text-2xl font-medium text-gray-900">Education</h2>
+          <section className="mt-8 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 md:p-6">
+            <h2 className="text-2xl font-medium text-gray-900 dark:text-gray-100">Education</h2>
 
             <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2">
               <Field
@@ -437,7 +437,7 @@ export default function Profile() {
           </section>
 
           {saved && (
-            <p role="status" className="mt-6 text-sm font-medium text-green-700">
+            <p role="status" className="mt-6 text-sm font-medium text-green-700 dark:text-green-400">
               Profile saved.
             </p>
           )}
@@ -452,7 +452,7 @@ export default function Profile() {
             <button
               type="button"
               onClick={handleCancel}
-              className="w-full rounded-lg border border-gray-200 bg-white px-6 py-3.5 font-medium text-[#1E5BB3] duration-200 hover:bg-gray-100 sm:w-auto"
+              className="w-full rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-6 py-3.5 font-medium text-[#1E5BB3] dark:text-blue-400 duration-200 hover:bg-gray-100 dark:hover:bg-gray-800 sm:w-auto"
             >
               Cancel
             </button>

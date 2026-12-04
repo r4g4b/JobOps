@@ -53,7 +53,7 @@ function validate(form) {
 function Field({ id, label, error, ...inputProps }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-base font-medium">
+      <label htmlFor={id} className="mb-1.5 block text-base font-medium dark:text-gray-100">
         {label}
       </label>
       <input
@@ -61,12 +61,12 @@ function Field({ id, label, error, ...inputProps }) {
         {...inputProps}
         aria-invalid={error ? "true" : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`block w-full rounded-md border px-3 py-2.5 duration-200 placeholder:text-gray-400 focus:border-[#1E5BB3] focus:outline-none focus:ring-2 focus:ring-[#1E5BB3]/30 ${
-          error ? "border-red-500" : "border-gray-300"
+        className={`block w-full rounded-md border bg-white px-3 py-2.5 text-gray-900 duration-200 placeholder:text-gray-400 focus:border-[#1E5BB3] focus:outline-none focus:ring-2 focus:ring-[#1E5BB3]/30 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 ${
+          error ? "border-red-500" : "border-gray-300 dark:border-gray-700"
         }`}
       />
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm text-red-600">
+        <p id={`${id}-error`} className="mt-1 text-sm text-red-600 dark:text-red-400">
           {error}
         </p>
       )}
@@ -119,7 +119,7 @@ export default function Register() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50 text-gray-900">
+    <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
       <header className="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6">
         <Link to="/" className="shrink-0">
           <img
@@ -131,7 +131,7 @@ export default function Register() {
         <nav className="flex flex-wrap items-center gap-4 text-sm font-medium sm:text-lg">
           <Link
             to="/login"
-            className="rounded-md px-3 py-2 text-gray-900 transition-all duration-300 hover:bg-gray-200 hover:text-black"
+            className="rounded-md px-3 py-2 text-gray-900 dark:text-gray-100 transition-all duration-300 hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white"
           >
             Log in
           </Link>
@@ -149,7 +149,7 @@ export default function Register() {
           <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
             A faster way to your dream job
           </h1>
-          <p className="mt-6 text-base leading-relaxed text-gray-600 sm:text-lg">
+          <p className="mt-6 text-base leading-relaxed text-gray-600 dark:text-gray-400 sm:text-lg">
             JobOps turns the chaos of job hunting into a clear and simple
             journey. Your next big opportunity should not get lost in a pile of
             tabs and emails, so we bring your entire search into one organized
@@ -160,7 +160,7 @@ export default function Register() {
           </p>
         </aside>
 
-        <section className="order-1 w-full rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6 md:order-2">
+        <section className="order-1 w-full rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm sm:p-6 md:order-2">
           <div className="flex justify-center gap-4 sm:gap-6">
             {socials.map((social) => (
               <button
@@ -168,21 +168,25 @@ export default function Register() {
                 type="button"
                 title={`Sign up with ${social.name}`}
                 aria-label={`Sign up with ${social.name}`}
-                className="rounded-md border border-gray-300 p-2 duration-200 hover:bg-gray-100"
+                className="rounded-md border border-gray-300 dark:border-gray-700 p-2 duration-200 hover:bg-gray-100 dark:hover:bg-gray-800"
               >
                 <img
                   src={social.icon}
                   alt={social.name}
-                  className="block h-5"
+                  className={
+                    social.name === "GitHub"
+                      ? "block h-5 dark:invert"
+                      : "block h-5"
+                  }
                 />
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-3 py-6 text-base text-gray-500">
-            <hr className="flex-1 border-t border-gray-300" />
+          <div className="flex items-center gap-3 py-6 text-base text-gray-500 dark:text-gray-400">
+            <hr className="flex-1 border-t border-gray-300 dark:border-gray-700" />
             <span>Or</span>
-            <hr className="flex-1 border-t border-gray-300" />
+            <hr className="flex-1 border-t border-gray-300 dark:border-gray-700" />
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -235,33 +239,33 @@ export default function Register() {
             />
 
             <div>
-              <label className="flex items-start gap-2 text-base text-gray-600">
+              <label className="flex items-start gap-2 text-base text-gray-600 dark:text-gray-400">
                 <input
                   type="checkbox"
                   name="agree"
                   checked={form.agree}
                   onChange={handleChange}
-                  className="mt-1 rounded border-gray-300 accent-[#1E5BB3]"
+                  className="mt-1 rounded border-gray-300 dark:border-gray-700 accent-[#1E5BB3]"
                 />
                 <span>
                   I agree to the{" "}
                   <Link
                     to="/terms"
-                    className="text-[#1E5BB3] underline hover:text-[#174a92]"
+                    className="text-[#1E5BB3] dark:text-blue-400 underline hover:text-[#174a92] dark:hover:text-blue-300"
                   >
                     Terms of Service
                   </Link>{" "}
                   and{" "}
                   <Link
                     to="/privacy"
-                    className="text-[#1E5BB3] underline hover:text-[#174a92]"
+                    className="text-[#1E5BB3] dark:text-blue-400 underline hover:text-[#174a92] dark:hover:text-blue-300"
                   >
                     Privacy Policy
                   </Link>
                 </span>
               </label>
               {errors.agree && (
-                <p className="mt-1 text-sm text-red-600">{errors.agree}</p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.agree}</p>
               )}
             </div>
 

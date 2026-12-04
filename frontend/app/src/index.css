@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Dark styling for the shared header and footer without changing them. */
+.dark header {
+  border-color: #1f2937;
+}
+
+.dark header img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.dark header nav a:not(.bg-blue-600):hover {
+  background-color: #1f2937;
+}
+
+.dark header nav a[class*="text-[#1E5BB3]"] {
+  color: #60a5fa;
+}
+
+.dark footer {
+  background-color: #030712;
+  border-color: #1f2937;
+}
+
+.dark footer nav {
+  color: #9ca3af;
+}
+
+.dark footer a {
+  border-color: #374151;
+}
+
+.dark footer a:hover {
+  background-color: #1f2937;
+  color: #60a5fa;
+}
+
+.dark footer img[alt="GitHub"] {
+  filter: brightness(0) invert(1);
+}

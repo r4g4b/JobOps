@@ -93,6 +93,17 @@ export default function Settings() {
     };
   }, []);
 
+  useEffect(() => {
+    const systemDark = window.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches;
+    const isDark =
+      settings.mode === "dark" ||
+      (settings.mode === "system" && systemDark);
+
+    document.documentElement.classList.toggle("dark", isDark);
+  }, [settings.mode]);
+
   function handleChange(event) {
     const { name, type, checked, value } = event.target;
 
@@ -121,34 +132,34 @@ export default function Settings() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-      <h1 className="text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
+      <h1 className="text-3xl font-medium tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl">
         Settings and Privacy
       </h1>
 
       <div className="mt-8 grid items-start gap-6 lg:mt-10 lg:grid-cols-4 lg:gap-8">
         <aside className="lg:col-span-1">
-          <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
-            <h2 className="text-xl font-medium text-gray-900">
+          <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 sm:p-6">
+            <h2 className="text-xl font-medium text-gray-900 dark:text-gray-100">
               Account Security
             </h2>
 
             <div className="mt-4 space-y-4 text-sm">
               <div>
-                <p className="text-gray-500">Email</p>
-                <p className="mt-1 break-words text-gray-900">{email}</p>
+                <p className="text-gray-500 dark:text-gray-400">Email</p>
+                <p className="mt-1 break-words text-gray-900 dark:text-gray-100">{email}</p>
                 <a
                   href="#"
-                  className="mt-1 inline-block font-medium text-[#1E5BB3] hover:underline"
+                  className="mt-1 inline-block font-medium text-[#1E5BB3] dark:text-blue-400 hover:underline"
                 >
                   Change email
                 </a>
               </div>
               <div>
-                <p className="text-gray-500">Password</p>
-                <p className="mt-1 text-gray-900">Updated Oct 1, 2026</p>
+                <p className="text-gray-500 dark:text-gray-400">Password</p>
+                <p className="mt-1 text-gray-900 dark:text-gray-100">Updated Oct 1, 2026</p>
                 <a
                   href="#"
-                  className="mt-1 inline-block font-medium text-[#1E5BB3] hover:underline"
+                  className="mt-1 inline-block font-medium text-[#1E5BB3] dark:text-blue-400 hover:underline"
                 >
                   Change password
                 </a>
@@ -156,23 +167,23 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-block rounded-lg border border-gray-200 px-4 py-2 font-medium text-[#1E5BB3] duration-200 hover:bg-gray-100"
+                className="inline-block rounded-lg border border-gray-200 dark:border-gray-800 px-4 py-2 font-medium text-[#1E5BB3] dark:text-blue-400 duration-200 hover:bg-gray-100 dark:hover:bg-gray-800"
               >
                 Log out
               </button>
             </div>
 
             <div className="mt-6">
-              <h2 className="text-xl font-medium text-gray-900">Your data</h2>
+              <h2 className="text-xl font-medium text-gray-900 dark:text-gray-100">Your data</h2>
               <a
                 href="#"
-                className="mt-4 block w-fit font-medium text-[#1E5BB3] hover:underline"
+                className="mt-4 block w-fit font-medium text-[#1E5BB3] dark:text-blue-400 hover:underline"
               >
                 Export applications
               </a>
               <a
                 href="#"
-                className="mt-3 block w-fit font-medium text-red-600 hover:underline"
+                className="mt-3 block w-fit font-medium text-red-600 dark:text-red-400 hover:underline"
               >
                 Delete my account
               </a>
@@ -184,11 +195,11 @@ export default function Settings() {
           onSubmit={handleSubmit}
           className="space-y-6 lg:col-span-3 lg:space-y-8"
         >
-          <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
-            <h2 className="text-xl font-medium text-gray-900 sm:text-2xl">
+          <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 sm:p-6">
+            <h2 className="text-xl font-medium text-gray-900 dark:text-gray-100 sm:text-2xl">
               Notifications
             </h2>
-            <p className="mt-2 text-gray-500">
+            <p className="mt-2 text-gray-500 dark:text-gray-400">
               Choose which emails you receive from JobOps.
             </p>
 
@@ -203,13 +214,13 @@ export default function Settings() {
                     name={notification.name}
                     checked={settings[notification.name]}
                     onChange={handleChange}
-                    className="mt-1 h-4 w-4 rounded border-gray-300 accent-[#1E5BB3]"
+                    className="mt-1 h-4 w-4 rounded border-gray-300 dark:border-gray-600 accent-[#1E5BB3]"
                   />
                   <span>
-                    <span className="block font-semibold text-gray-900">
+                    <span className="block font-semibold text-gray-900 dark:text-gray-100">
                       {notification.title}
                     </span>
-                    <span className="block text-sm text-gray-500">
+                    <span className="block text-sm text-gray-500 dark:text-gray-400">
                       {notification.description}
                     </span>
                   </span>
@@ -218,13 +229,13 @@ export default function Settings() {
             </div>
 
             <div className="mt-8">
-              <h2 className="text-xl font-medium text-gray-900 sm:text-2xl">
+              <h2 className="text-xl font-medium text-gray-900 dark:text-gray-100 sm:text-2xl">
                 Preferences
               </h2>
 
               <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <fieldset>
-                  <legend className="mb-2 block font-semibold text-gray-900">
+                  <legend className="mb-2 block font-semibold text-gray-900 dark:text-gray-100">
                     Language
                   </legend>
                   <div className="flex flex-wrap items-center gap-4 sm:gap-6">
@@ -239,7 +250,7 @@ export default function Settings() {
                           value={language.value}
                           checked={settings.language === language.value}
                           onChange={handleChange}
-                          className="h-4 w-4 border-gray-300 accent-[#1E5BB3]"
+                          className="h-4 w-4 border-gray-300 dark:border-gray-600 accent-[#1E5BB3]"
                         />
                         {language.label}
                       </label>
@@ -248,7 +259,7 @@ export default function Settings() {
                 </fieldset>
 
                 <fieldset>
-                  <legend className="mb-2 block font-semibold text-gray-900">
+                  <legend className="mb-2 block font-semibold text-gray-900 dark:text-gray-100">
                     Mode
                   </legend>
                   <div className="flex flex-wrap items-center gap-4 sm:gap-6">
@@ -260,7 +271,7 @@ export default function Settings() {
                           value={mode.value}
                           checked={settings.mode === mode.value}
                           onChange={handleChange}
-                          className="h-4 w-4 border-gray-300 accent-[#1E5BB3]"
+                          className="h-4 w-4 border-gray-300 dark:border-gray-600 accent-[#1E5BB3]"
                         />
                         {mode.label}
                       </label>
@@ -272,7 +283,7 @@ export default function Settings() {
           </section>
 
           {saved && (
-            <p role="status" className="text-sm font-medium text-green-700">
+            <p role="status" className="text-sm font-medium text-green-700 dark:text-green-400">
               Settings saved.
             </p>
           )}
@@ -287,7 +298,7 @@ export default function Settings() {
             <button
               type="button"
               onClick={handleCancel}
-              className="w-full rounded-lg border border-gray-200 bg-white px-6 py-3.5 font-medium text-[#1E5BB3] duration-200 hover:bg-gray-100 sm:w-auto"
+              className="w-full rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-6 py-3.5 font-medium text-[#1E5BB3] dark:text-blue-400 duration-200 hover:bg-gray-100 dark:hover:bg-gray-800 sm:w-auto"
             >
               Cancel
             </button>
