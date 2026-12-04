@@ -26,6 +26,12 @@ JobOps/
 - **Settings** – Account and app settings.
 - **Register** – Create a new account.
 
+## Dark Mode
+
+The application supports light, dark, and system color themes, which are
+configured in the Settings screen. Dark mode styling is implemented for the
+Home, Login, Application Form, and Not Found screens.
+
 ## Frontend
 
 The frontend uses Tailwind CSS. From the `frontend` folder:
