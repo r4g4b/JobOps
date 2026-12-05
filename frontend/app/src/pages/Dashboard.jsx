@@ -42,7 +42,7 @@ export default function Dashboard() {
           <h1 className="text-2xl font-medium sm:text-3xl">
             A clear view of your search
           </h1>
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
             Welcome back, Ahmed. Here&apos;s where things stand.
           </p>
         </div>
@@ -58,33 +58,33 @@ export default function Dashboard() {
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="rounded-lg border border-gray-200 p-3 sm:p-4"
+            className="rounded-lg border border-gray-200 bg-white p-3 dark:border-gray-800 dark:bg-gray-900 sm:p-4"
           >
-            <p className="text-xs text-gray-500">{stat.label}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">{stat.label}</p>
             <p className="mt-2 text-2xl font-medium sm:text-3xl">{stat.value}</p>
-            <p className="mt-1 text-xs text-gray-500">{stat.note}</p>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{stat.note}</p>
           </div>
         ))}
       </section>
 
-      <section className="mt-8 rounded-lg border border-gray-200 p-4 sm:p-6">
-        <h2 className="text-lg font-medium text-black">Application pipeline</h2>
-        <p className="mt-1 text-xs text-black">
+      <section className="mt-8 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:p-6">
+        <h2 className="text-lg font-medium text-black dark:text-gray-100">Application pipeline</h2>
+        <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
           24 applications · All time · As of Oct 23, 2026
         </p>
 
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[280px] text-left text-sm">
             <thead>
-              <tr className="bg-black text-white">
+              <tr className="bg-black text-white dark:bg-gray-800">
                 <th className="px-4 py-2 font-medium">Stage</th>
                 <th className="px-4 py-2 text-right font-medium">Applications</th>
               </tr>
             </thead>
 
-            <tbody className="text-black">
+            <tbody className="text-black dark:text-gray-200">
               {pipeline.map((row) => (
-                <tr key={row.stage} className="border-b border-gray-200">
+                <tr key={row.stage} className="border-b border-gray-200 dark:border-gray-800">
                   <td className="px-4 py-2">{row.stage}</td>
                   <td className="px-4 py-2 text-right">{row.count}</td>
                 </tr>
@@ -101,14 +101,14 @@ export default function Dashboard() {
           {suggestedForms.map((form, index) => (
             <div
               key={form.title}
-              className="flex items-start gap-3 rounded-lg border border-gray-200 p-4 sm:items-center sm:gap-4"
+              className="flex items-start gap-3 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:items-center sm:gap-4"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-gray-100 text-sm font-medium">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-gray-100 text-sm font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-200">
                 {index + 1}
               </span>
               <div className="min-w-0">
                 <h4 className="text-sm font-medium">{form.title}</h4>
-                <p className="mt-1 text-xs text-gray-500">{form.description}</p>
+                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{form.description}</p>
               </div>
             </div>
           ))}

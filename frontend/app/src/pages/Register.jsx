@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
+import ThemeToggle from "../components/ThemeToggle";
 
 const socials = [
   { name: "Google", icon: "/assets/google.svg" },
@@ -128,10 +129,11 @@ export default function Register() {
             className="h-12 w-auto"
           />
         </Link>
-        <nav className="flex flex-wrap items-center gap-4 text-sm font-medium sm:text-lg">
+        <nav className="flex flex-wrap items-center gap-3 text-sm font-medium sm:gap-4 sm:text-base">
+          <ThemeToggle />
           <Link
             to="/login"
-            className="rounded-md px-3 py-2 text-gray-900 dark:text-gray-100 transition-all duration-300 hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white"
+            className="rounded-md px-3 py-2 text-gray-900 transition-all duration-300 hover:bg-gray-200 hover:text-black dark:text-gray-100 dark:hover:bg-gray-800 dark:hover:text-white"
           >
             Log in
           </Link>

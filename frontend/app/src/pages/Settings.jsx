@@ -1,16 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-const STORAGE_KEY = "jobops_settings";
-
-const DEFAULT_SETTINGS = {
-  interview_reminders: true,
-  followup_reminders: true,
-  weekly_summary: false,
-  status_updates: true,
-  language: "english",
-  mode: "system",
-};
+import { applyTheme, loadSettings, saveSettings } from "../theme";
 
 const notifications = [
   {
@@ -47,20 +37,6 @@ const modes = [
   { value: "dark", label: "Dark" },
 ];
 
-function loadSettings() {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-
-    if (stored) {
-      return { ...DEFAULT_SETTINGS, ...JSON.parse(stored) };
-    }
-  } catch {
-    // Ignore invalid stored settings.
-  }
-
-  return DEFAULT_SETTINGS;
-}
-
 function loadEmail() {
   try {
     const storedUser = localStorage.getItem("jobops_user");
@@ -94,15 +70,25 @@ export default function Settings() {
   }, []);
 
   useEffect(() => {
-    const systemDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
-    const isDark =
-      settings.mode === "dark" ||
-      (settings.mode === "system" && systemDark);
-
-    document.documentElement.classList.toggle("dark", isDark);
+    applyTheme(settings.mode);
+    window.dispatchEvent(new Event("theme-change"));
   }, [settings.mode]);
+
+  useEffect(() => {
+    const sync = () => {
+      const stored = loadSettings();
+      setSettings((current) =>
+        current.mode === stored.mode ? current : { ...current, mode: stored.mode },
+      );
+    };
+
+    window.addEventListener("theme-change", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("theme-change", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
 
   function handleChange(event) {
     const { name, type, checked, value } = event.target;
@@ -116,12 +102,17 @@ export default function Settings() {
 
   function handleSubmit(event) {
     event.preventDefault();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    saveSettings(settings);
+    applyTheme(settings.mode);
+    window.dispatchEvent(new Event("theme-change"));
     setSaved(true);
   }
 
   function handleCancel() {
-    setSettings(loadSettings());
+    const next = loadSettings();
+    setSettings(next);
+    applyTheme(next.mode);
+    window.dispatchEvent(new Event("theme-change"));
     setSaved(false);
   }
 

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
+import ThemeToggle from "../components/ThemeToggle";
 
 const partners = [
   {
@@ -31,7 +32,8 @@ export default function Home() {
           />
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-4">
+        <nav className="flex items-center gap-1 sm:gap-3">
+          <ThemeToggle />
           <Link
             to="/login"
             className="rounded-md px-2 py-2 text-sm text-[#1E5BB3] transition-colors duration-200 hover:bg-gray-100 dark:text-blue-400 dark:hover:bg-gray-800"

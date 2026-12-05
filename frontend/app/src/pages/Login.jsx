@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
+import ThemeToggle from "../components/ThemeToggle";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -42,7 +43,7 @@ export default function Login() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100">
-      <header className="border-b border-gray-200">
+      <header className="border-b border-gray-200 dark:border-gray-800">
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link to="/" className="flex shrink-0 items-center">
             <img
@@ -51,7 +52,8 @@ export default function Login() {
               className="h-7 w-auto sm:h-8"
             />
           </Link>
-          <div className="flex items-center gap-3 text-sm sm:gap-4">
+          <div className="flex items-center gap-2 text-sm sm:gap-3">
+            <ThemeToggle />
             <Link
               to="/login"
               className="font-medium text-[#1E5BB3] underline underline-offset-4 dark:text-blue-400"
