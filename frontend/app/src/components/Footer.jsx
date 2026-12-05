@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 
 const footerLinks = [
-  { to: "#", label: "About" },
-  { to: "#", label: "Contact Us" },
-  { to: "#", label: "Partnerships" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact Us" },
+  { to: "/partnerships", label: "Partnerships" },
   { to: "/privacy", label: "Privacy Policy" },
   { to: "/terms", label: "Terms of Service" },
 ];
