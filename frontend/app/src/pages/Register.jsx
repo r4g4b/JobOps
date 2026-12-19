@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
 import ThemeToggle from "../components/ThemeToggle";
+import { registerUser } from "../services/auth";
 
 const socials = [
   { name: "Google", icon: "/assets/google.svg" },
@@ -108,13 +109,16 @@ export default function Register() {
       return;
     }
 
-    localStorage.setItem(
-      "jobops_user",
-      JSON.stringify({
-        name: form.fullName.trim(),
-        email: form.email.trim(),
-      }),
-    );
+    const result = registerUser({
+      name: form.fullName,
+      email: form.email,
+      password: form.password,
+    });
+
+    if (!result.ok) {
+      setErrors({ email: result.error });
+      return;
+    }
 
     navigate("/dashboard");
   }
@@ -247,6 +251,8 @@ export default function Register() {
                   name="agree"
                   checked={form.agree}
                   onChange={handleChange}
+                  aria-invalid={errors.agree ? "true" : undefined}
+                  aria-describedby={errors.agree ? "agree-error" : undefined}
                   className="mt-1 rounded border-gray-300 dark:border-gray-700 accent-[#1E5BB3]"
                 />
                 <span>
@@ -267,7 +273,9 @@ export default function Register() {
                 </span>
               </label>
               {errors.agree && (
-                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.agree}</p>
+                <p id="agree-error" className="mt-1 text-sm text-red-600 dark:text-red-400">
+                  {errors.agree}
+                </p>
               )}
             </div>
 
@@ -278,6 +286,16 @@ export default function Register() {
               Create Account
             </button>
           </form>
+
+          <p className="mt-5 text-center text-sm text-gray-600 dark:text-gray-400">
+            Already have an account?{" "}
+            <Link
+              to="/login"
+              className="font-medium text-[#1E5BB3] hover:underline dark:text-blue-400"
+            >
+              Log in
+            </Link>
+          </p>
         </section>
       </main>
 
