@@ -1,0 +1,24 @@
+module.exports = {
+  testEnvironment: "jsdom",
+  setupFilesAfterEnv: ["<rootDir>/setup.js"],
+  testMatch: ["<rootDir>/*.test.js", "<rootDir>/*.test.jsx"],
+  transform: {
+    "^.+\\.[jt]sx?$": [
+      "babel-jest",
+      {
+        presets: [
+          ["@babel/preset-env", { targets: { node: "current" } }],
+          ["@babel/preset-react", { runtime: "automatic" }],
+        ],
+      },
+    ],
+  },
+  moduleNameMapper: {
+    "^react$": "<rootDir>/node_modules/react",
+    "^react/jsx-runtime$": "<rootDir>/node_modules/react/jsx-runtime",
+    "^react/jsx-dev-runtime$": "<rootDir>/node_modules/react/jsx-dev-runtime",
+    "^react-dom$": "<rootDir>/node_modules/react-dom",
+    "^react-dom/client$": "<rootDir>/node_modules/react-dom/client",
+    "^react-router-dom$": "<rootDir>/node_modules/react-router-dom",
+  },
+};
