@@ -1,0 +1,127 @@
+{
+  "applications": [
+    {
+      "id": 1,
+      "company": "Figma",
+      "role": "Product Designer",
+      "status": "Interviewing",
+      "type": "Full-time",
+      "location": "San Francisco, CA",
+      "salary": "$150,000–$180,000",
+      "dateApplied": "2026-10-20",
+      "notes": "Prepare onboarding redesign and component library case studies."
+    },
+    {
+      "id": 2,
+      "company": "Stripe",
+      "role": "Frontend Engineer",
+      "status": "Applied",
+      "type": "Remote",
+      "location": "Remote",
+      "salary": "$140,000–$170,000",
+      "dateApplied": "2026-10-22",
+      "notes": ""
+    },
+    {
+      "id": 3,
+      "company": "Vercel",
+      "role": "React Developer",
+      "status": "Offered",
+      "type": "Full-time",
+      "location": "New York, NY",
+      "salary": "$130,000–$160,000",
+      "dateApplied": "2026-10-05",
+      "notes": "Offer expires in two weeks."
+    },
+    {
+      "id": 4,
+      "company": "Shopify",
+      "role": "Frontend Intern",
+      "status": "Saved",
+      "type": "Internship",
+      "location": "Toronto, CA",
+      "salary": "$30–$40 / hour",
+      "dateApplied": "",
+      "notes": ""
+    },
+    {
+      "id": 5,
+      "company": "Notion",
+      "role": "UI Engineer",
+      "status": "Closed",
+      "type": "Full-time",
+      "location": "San Francisco, CA",
+      "salary": "$135,000–$165,000",
+      "dateApplied": "2026-09-28",
+      "notes": "Rejected after the second interview."
+    },
+    {
+      "id": 6,
+      "company": "Atlassian",
+      "role": "Web Developer",
+      "status": "Applied",
+      "type": "Contract",
+      "location": "Remote",
+      "salary": "$60–$80 / hour",
+      "dateApplied": "2026-10-18",
+      "notes": ""
+    },
+    {
+      "id": 7,
+      "company": "Spotify",
+      "role": "Frontend Developer",
+      "status": "Interviewing",
+      "type": "Remote",
+      "location": "Remote",
+      "salary": "$120,000–$150,000",
+      "dateApplied": "2026-10-12",
+      "notes": "Technical interview next Tuesday."
+    },
+    {
+      "id": 8,
+      "company": "Canva",
+      "role": "UX Engineer",
+      "status": "Saved",
+      "type": "Full-time",
+      "location": "Sydney, AU",
+      "salary": "$110,000–$140,000",
+      "dateApplied": "",
+      "notes": ""
+    }
+  ],
+  "users": [],
+  "profiles": [
+    {
+      "id": 1,
+      "fullName": "Ahmed Ragab",
+      "email": "s-ahmed.ragab@zewailcity.edu.eg",
+      "currentRole": "Software Engineer",
+      "location": "Giza, Egypt",
+      "portfolio": "https://r4g4b.gitbook.io",
+      "linkedin": "linkedin.com/ahmed-ragab12",
+      "targetRole": "Exploit Developer",
+      "arrangement": "hybrid-remote",
+      "publicProfile": false,
+      "jobTitle": "",
+      "company": "",
+      "workStart": "",
+      "workEnd": "",
+      "workDescription": "",
+      "school": "",
+      "degree": "",
+      "fieldOfStudy": "",
+      "graduationYear": ""
+    }
+  ],
+  "settings": [
+    {
+      "id": 1,
+      "interview_reminders": true,
+      "followup_reminders": true,
+      "weekly_summary": false,
+      "status_updates": true,
+      "language": "english",
+      "mode": "system"
+    }
+  ]
+}
