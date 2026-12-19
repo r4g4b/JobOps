@@ -103,7 +103,6 @@ export default function Settings() {
 
   useEffect(() => {
     applyTheme(settings.mode);
-    window.dispatchEvent(new Event("theme-change"));
   }, [settings.mode]);
 
   useEffect(() => {
