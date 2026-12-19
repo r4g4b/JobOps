@@ -1,18 +1,14 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { applications } from "../data/applications";
+import { useSearchParamsState } from "../hooks/useSearchParamsState";
 
-const stats = [
-  { label: "Total applications", value: 24, note: "6 this week" },
-  { label: "Interviewing", value: 5, note: "Moving forward" },
-  { label: "Offers", value: 1, note: "Worth celebrating" },
-  { label: "In progress", value: 20, note: "Active opportunities" },
-];
+const asOfDate = new Date("2026-10-23T00:00:00");
 
-const pipeline = [
-  { stage: "Applied", count: 14 },
-  { stage: "Interviewing", count: 5 },
-  { stage: "Offer", count: 1 },
-  { stage: "Closed", count: 4 },
+const ranges = [
+  { id: "all", label: "All time" },
+  { id: "30", label: "Last 30 days" },
+  { id: "7", label: "Last 7 days" },
 ];
 
 const suggestedForms = [
@@ -30,7 +26,67 @@ const suggestedForms = [
   },
 ];
 
+function isInRange(application, range) {
+  if (range === "all") {
+    return true;
+  }
+
+  if (!application.dateApplied) {
+    return false;
+  }
+
+  const days =
+    (asOfDate - new Date(`${application.dateApplied}T00:00:00`)) / 86400000;
+
+  return days >= 0 && days <= Number(range);
+}
+
+function countByStatus(list, status) {
+  return list.filter((application) => application.status === status).length;
+}
+
 export default function Dashboard() {
+  const [range, setRange] = useSearchParamsState("range", "all");
+  const activeRange = ranges.some((item) => item.id === range) ? range : "all";
+  const visible = applications.filter((application) =>
+    isInRange(application, activeRange),
+  );
+  const weekCount = applications.filter((application) =>
+    isInRange(application, "7"),
+  ).length;
+  const rangeLabel = ranges.find((item) => item.id === activeRange).label;
+
+  const stats = [
+    {
+      label: "Total applications",
+      value: visible.length,
+      note: `${weekCount} this week`,
+    },
+    {
+      label: "Interviewing",
+      value: countByStatus(visible, "Interviewing"),
+      note: "Moving forward",
+    },
+    {
+      label: "Offers",
+      value: countByStatus(visible, "Offered"),
+      note: "Worth celebrating",
+    },
+    {
+      label: "In progress",
+      value: visible.filter((application) => application.status !== "Closed").length,
+      note: "Active opportunities",
+    },
+  ];
+
+  const pipeline = [
+    { stage: "Saved", count: countByStatus(visible, "Saved") },
+    { stage: "Applied", count: countByStatus(visible, "Applied") },
+    { stage: "Interviewing", count: countByStatus(visible, "Interviewing") },
+    { stage: "Offer", count: countByStatus(visible, "Offered") },
+    { stage: "Closed", count: countByStatus(visible, "Closed") },
+  ];
+
   useEffect(() => {
     document.title = "Dashboard | JobOps";
   }, []);
@@ -50,11 +106,29 @@ export default function Dashboard() {
           to="/applications"
           className="w-full rounded-md bg-[#1E5BB3] px-5 py-2 text-center text-sm text-white transition-colors duration-200 hover:bg-[#174a92] sm:w-auto"
         >
-          + View application
+          View applications
         </Link>
       </section>
 
-      <section className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 md:grid-cols-4">
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        <span className="text-xs text-gray-500 dark:text-gray-400">Period</span>
+        {ranges.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setRange(item.id)}
+            className={`rounded-md border px-3 py-1.5 text-xs transition-colors duration-200 ${
+              activeRange === item.id
+                ? "border-[#1E5BB3] bg-[#1E5BB3] text-white"
+                : "border-gray-300 text-gray-600 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <section className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         {stats.map((stat) => (
           <div
             key={stat.label}
@@ -70,7 +144,7 @@ export default function Dashboard() {
       <section className="mt-8 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:p-6">
         <h2 className="text-lg font-medium text-black dark:text-gray-100">Application pipeline</h2>
         <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
-          24 applications · All time · As of Oct 23, 2026
+          {visible.length} applications · {rangeLabel} · As of Oct 23, 2026
         </p>
 
         <div className="mt-4 overflow-x-auto">
