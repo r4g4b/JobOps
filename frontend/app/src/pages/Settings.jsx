@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { applications } from "../data/applications";
 import { applyTheme, loadSettings, saveSettings } from "../theme";
+import { getSettings, updateSettings } from "../services/api";
+import { changePassword, deleteAccount, logoutUser } from "../services/auth";
 
 const notifications = [
   {
@@ -58,7 +61,9 @@ function loadEmail() {
 export default function Settings() {
   const [settings, setSettings] = useState(loadSettings);
   const [email] = useState(loadEmail);
-  const [saved, setSaved] = useState(false);
+  const [status, setStatus] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -66,6 +71,33 @@ export default function Settings() {
 
     return () => {
       document.title = "JobOps";
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadRemote() {
+      try {
+        const remote = await getSettings();
+        delete remote.id;
+
+        if (active && !localStorage.getItem("jobops_settings")) {
+          setSettings((current) => ({ ...current, ...remote }));
+        }
+      } catch {
+        // Keep the local settings when the API is unavailable.
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadRemote();
+
+    return () => {
+      active = false;
     };
   }, []);
 
@@ -97,15 +129,25 @@ export default function Settings() {
       ...current,
       [name]: type === "checkbox" ? checked : value,
     }));
-    setSaved(false);
+    setStatus("");
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    setSaving(true);
+    setStatus("");
     saveSettings(settings);
     applyTheme(settings.mode);
     window.dispatchEvent(new Event("theme-change"));
-    setSaved(true);
+
+    try {
+      await updateSettings(settings);
+      setStatus("Settings saved.");
+    } catch {
+      setStatus("Settings saved on this device.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   function handleCancel() {
@@ -113,12 +155,72 @@ export default function Settings() {
     setSettings(next);
     applyTheme(next.mode);
     window.dispatchEvent(new Event("theme-change"));
-    setSaved(false);
+    setStatus("");
   }
 
   function handleLogout() {
-    localStorage.removeItem("jobops_user");
+    logoutUser();
     navigate("/login");
+  }
+
+  function handleExport() {
+    const header = ["Company", "Role", "Status", "Type", "Location", "Salary", "Date Applied"];
+    const rows = applications.map((item) => [
+      item.company,
+      item.role,
+      item.status,
+      item.type,
+      item.location,
+      item.salary,
+      item.dateApplied,
+    ]);
+    const csv = [header, ...rows]
+      .map((row) => row.map((value) => `"${String(value || "").replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "jobops-applications.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+    setStatus("Applications exported.");
+  }
+
+  function handlePasswordChange() {
+    const next = window.prompt("Enter a new password (at least 8 characters):");
+
+    if (!next) {
+      return;
+    }
+
+    if (next.length < 8) {
+      setStatus("Password must be at least 8 characters.");
+      return;
+    }
+
+    changePassword(email, next);
+    setStatus("Password updated on this device.");
+  }
+
+  function handleDelete() {
+    if (!window.confirm("Delete your account and clear saved data?")) {
+      return;
+    }
+
+    deleteAccount(email);
+    localStorage.removeItem("jobops_profile");
+    localStorage.removeItem("jobops_settings");
+    navigate("/register");
+  }
+
+  if (loading) {
+    return (
+      <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+        <p role="status" className="text-gray-600 dark:text-gray-400">
+          Loading settings...
+        </p>
+      </main>
+    );
   }
 
   return (
@@ -138,22 +240,23 @@ export default function Settings() {
               <div>
                 <p className="text-gray-500 dark:text-gray-400">Email</p>
                 <p className="mt-1 break-words text-gray-900 dark:text-gray-100">{email}</p>
-                <a
-                  href="#"
+                <Link
+                  to="/profile"
                   className="mt-1 inline-block font-medium text-[#1E5BB3] dark:text-blue-400 hover:underline"
                 >
                   Change email
-                </a>
+                </Link>
               </div>
               <div>
                 <p className="text-gray-500 dark:text-gray-400">Password</p>
                 <p className="mt-1 text-gray-900 dark:text-gray-100">Updated Oct 1, 2026</p>
-                <a
-                  href="#"
+                <button
+                  type="button"
+                  onClick={handlePasswordChange}
                   className="mt-1 inline-block font-medium text-[#1E5BB3] dark:text-blue-400 hover:underline"
                 >
                   Change password
-                </a>
+                </button>
               </div>
               <button
                 type="button"
@@ -166,18 +269,20 @@ export default function Settings() {
 
             <div className="mt-6">
               <h2 className="text-xl font-medium text-gray-900 dark:text-gray-100">Your data</h2>
-              <a
-                href="#"
+              <button
+                type="button"
+                onClick={handleExport}
                 className="mt-4 block w-fit font-medium text-[#1E5BB3] dark:text-blue-400 hover:underline"
               >
                 Export applications
-              </a>
-              <a
-                href="#"
+              </button>
+              <button
+                type="button"
+                onClick={handleDelete}
                 className="mt-3 block w-fit font-medium text-red-600 dark:text-red-400 hover:underline"
               >
                 Delete my account
-              </a>
+              </button>
             </div>
           </section>
         </aside>
@@ -273,18 +378,19 @@ export default function Settings() {
             </div>
           </section>
 
-          {saved && (
+          {status && (
             <p role="status" className="text-sm font-medium text-green-700 dark:text-green-400">
-              Settings saved.
+              {status}
             </p>
           )}
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <button
               type="submit"
-              className="w-full rounded-lg bg-[#1E5BB3] px-6 py-3.5 font-medium text-white duration-200 hover:bg-[#174a92] focus:outline-none focus:ring-2 focus:ring-[#1E5BB3]/40 sm:w-auto"
+              disabled={saving}
+              className="w-full rounded-lg bg-[#1E5BB3] px-6 py-3.5 font-medium text-white duration-200 hover:bg-[#174a92] focus:outline-none focus:ring-2 focus:ring-[#1E5BB3]/40 disabled:opacity-60 sm:w-auto"
             >
-              Save changes
+              {saving ? "Saving..." : "Save changes"}
             </button>
             <button
               type="button"
