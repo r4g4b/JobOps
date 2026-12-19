@@ -1,0 +1,13 @@
+{
+  "name": "jobops",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix frontend/app run dev",
+    "build": "npm --prefix frontend/app run build",
+    "lint": "npm --prefix frontend/app run lint",
+    "backend": "npm --prefix backend start",
+    "test": "npm --prefix tests test",
+    "test:e2e": "npm --prefix tests run test:e2e"
+  }
+}
