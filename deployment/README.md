@@ -49,9 +49,32 @@ Live URL: pending first deployment (add the generated Vercel URL here).
 
 The configuration builds `frontend/app` and redirects all routes to `index.html` for React Router.
 
-## CI
+## Docker
+
+Run the full stack with Docker Compose:
+
+```bash
+cd deployment
+docker compose up --build
+```
+
+The site runs at `http://localhost:8080` and the mock API runs internally on port `3001` behind the `/api` proxy.
+
+Build and run individual images:
+
+```bash
+docker build -f deployment/Dockerfile -t ar4g4b/jobops:latest .
+docker build -f deployment/Dockerfile.api -t ar4g4b/jobops:api .
+docker run -p 8080:80 ar4g4b/jobops:latest
+```
+
+Docker Hub images: `ar4g4b/jobops:latest` (frontend) and `ar4g4b/jobops:api` (mock API).
+
+## CI/CD
 
 `.github/workflows/ci.yml` runs on every push and pull request. It lints and builds the frontend, validates `backend/db.json`, runs the Jest + React Testing Library tests, and runs the Playwright end-to-end tests.
+
+`.github/workflows/cd.yml` runs on every push to `main` and on manual dispatch. It builds and pushes both Docker images to Docker Hub using the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets.
 
 ## Test Evidence
 
