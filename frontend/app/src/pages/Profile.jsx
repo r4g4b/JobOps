@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getProfile, updateProfile } from "../services/api";
 
 const STORAGE_KEY = "jobops_profile";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -115,12 +116,35 @@ function Field({ id, label, error, wide = false, textarea = false, ...inputProps
 export default function Profile() {
   const [profile, setProfile] = useState(loadProfile);
   const [errors, setErrors] = useState({});
-  const [saved, setSaved] = useState(false);
+  const [status, setStatus] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     document.title = "JobOps Profile";
+    let active = true;
+
+    async function load() {
+      try {
+        const remote = await getProfile();
+        delete remote.id;
+
+        if (active && !localStorage.getItem(STORAGE_KEY)) {
+          setProfile((current) => ({ ...current, ...remote }));
+        }
+      } catch {
+        // Keep the local profile when the API is unavailable.
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    load();
 
     return () => {
+      active = false;
       document.title = "JobOps";
     };
   }, []);
@@ -141,10 +165,10 @@ export default function Profile() {
       [name]: type === "checkbox" ? checked : value,
     }));
     setErrors((current) => ({ ...current, [name]: "" }));
-    setSaved(false);
+    setStatus("");
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const nextErrors = validate(profile);
@@ -154,14 +178,34 @@ export default function Profile() {
       return;
     }
 
+    setSaving(true);
+    setStatus("");
     localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-    setSaved(true);
+
+    try {
+      await updateProfile(profile);
+      setStatus("Profile saved.");
+    } catch {
+      setStatus("Profile saved on this device.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   function handleCancel() {
     setProfile(loadProfile());
     setErrors({});
-    setSaved(false);
+    setStatus("");
+  }
+
+  if (loading) {
+    return (
+      <main className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6 md:py-10">
+        <p role="status" className="text-gray-600 dark:text-gray-400">
+          Loading profile...
+        </p>
+      </main>
+    );
   }
 
   return (
@@ -436,18 +480,19 @@ export default function Profile() {
             </div>
           </section>
 
-          {saved && (
+          {status && (
             <p role="status" className="mt-6 text-sm font-medium text-green-700 dark:text-green-400">
-              Profile saved.
+              {status}
             </p>
           )}
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <button
               type="submit"
-              className="w-full rounded-lg bg-[#1E5BB3] px-6 py-3.5 font-medium text-white duration-200 hover:bg-[#174a92] focus:outline-none focus:ring-2 focus:ring-[#1E5BB3]/40 sm:w-auto"
+              disabled={saving}
+              className="w-full rounded-lg bg-[#1E5BB3] px-6 py-3.5 font-medium text-white duration-200 hover:bg-[#174a92] focus:outline-none focus:ring-2 focus:ring-[#1E5BB3]/40 disabled:opacity-60 sm:w-auto"
             >
-              Save changes
+              {saving ? "Saving..." : "Save changes"}
             </button>
             <button
               type="button"
